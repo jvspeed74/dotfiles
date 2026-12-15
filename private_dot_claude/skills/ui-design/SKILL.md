@@ -28,7 +28,7 @@ Paths are relative to this skill's folder (`${CLAUDE_SKILL_DIR}` in Claude Code)
 | `references/markdown.md` | Writing a Markdown report or document |
 | `references/foundations.md` | Reasoning about a case this skill doesn't settle: the principles behind every rule, with sources |
 
-The `assets/` folder holds `theme.css`, `icons.svg`, `charts.js`, `page.js`, `figure_style.py` and the font files. The `scripts/` folder holds `audit.js`, `check_page.py` and `contrast.py`. The worked example is `studies/indianapolis-lmp2-setup-comp/build_page.py`, which builds a page the user accepted.
+The `assets/` folder holds `theme.css`, `icons.svg`, `charts.js`, `page.js`, `figure_style.py` and the font files. The `scripts/` folder holds `audit.js`, `check_page.py` and `contrast.py`. The worked example is `references/build_page_example.py`, which builds a page the user accepted. It was copied from `studies/indianapolis-lmp2-setup-comp/build_page.py` in the `lmu-telemetry` repository, where it runs against that study's `results/*.json` and font; here it is for reading only and does not run.
 
 **Requirements:**
 - Python with `uv`, and `matplotlib` for figures;
