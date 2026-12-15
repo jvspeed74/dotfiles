@@ -42,6 +42,8 @@ The theme covers look and components only. It prescribes no required sections.
 
 ## Markup examples
 
+For a whole finished page, open `references/setup_report_example.html`; `references/build_page_example.py` shows how it was assembled. Both are for reading, not templates to copy.
+
 ```html
 <!-- colour key: names a plotted series in prose -->
 <span class="key" style="--k:var(--series-1);--kt:var(--series-1-text)"><i class="dot"></i>P3</span>

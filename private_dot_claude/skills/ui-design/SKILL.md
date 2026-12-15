@@ -24,11 +24,13 @@ Paths are relative to this skill's folder (`${CLAUDE_SKILL_DIR}` in Claude Code)
 | Read | When |
 |---|---|
 | `references/pages.md` | Building or reviewing an HTML page or artifact: components, assembly, font embedding, markup examples, page checks |
+| `references/setup_report_example.html` | Seeing what an accepted finished page looks like: open it in a browser or read its markup. A reference, not a template to copy |
+| `references/build_page_example.py` | How that page is assembled from results JSON, the theme and the font. A reference, not a template to copy; it does not run here |
 | `references/figures.md` | Making or reviewing a matplotlib figure |
 | `references/markdown.md` | Writing a Markdown report or document |
 | `references/foundations.md` | Reasoning about a case this skill doesn't settle: the principles behind every rule, with sources |
 
-The `assets/` folder holds `theme.css`, `icons.svg`, `charts.js`, `page.js`, `figure_style.py` and the font files. The `scripts/` folder holds `audit.js`, `check_page.py` and `contrast.py`. The worked example is `references/build_page_example.py`, which builds a page the user accepted. It was copied from `studies/indianapolis-lmp2-setup-comp/build_page.py` in the `lmu-telemetry` repository, where it runs against that study's `results/*.json` and font; here it is for reading only and does not run.
+The `assets/` folder holds `theme.css`, `icons.svg`, `charts.js`, `page.js`, `figure_style.py` and the font files. The `scripts/` folder holds `audit.js`, `check_page.py` and `contrast.py`. The worked example is a pair: `references/build_page_example.py` builds `references/setup_report_example.html`, a page the user accepted. Both were copied from `studies/indianapolis-lmp2-setup-comp/` in the `lmu-telemetry` repository, where the script runs against that study's `results/*.json` and font; here they are for reading only, the script does not run, and the page is a snapshot.
 
 **Requirements:**
 - Python with `uv`, and `matplotlib` for figures;
