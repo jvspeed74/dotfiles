@@ -1,0 +1,148 @@
+/* Project theme for pages. Source of truth: .claude/skills/ui-design/SKILL.md.
+   Extracted from studies/indianapolis-lmp2-setup-comp/build_page.py, the accepted reference page. */
+/* Font: Libre Franklin, latin subset, one variable file for every weight (OFL 1.1, OFL.txt beside it).
+   A page published as a single HTML file must inline it: replace the url() with
+   url(data:font/woff2;base64,...) (see references/pages.md, "Font"). A multi-file page may ship the file and keep this url(). */
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:block;src:url(LibreFranklin-latin-var.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Theme: light only. Font: Libre Franklin 400/600/800 only.
+   Palette: the same palette as the figures (figure_style.py), so a page and its figures share one set of colours.
+   Contrast on --page (WCAG 2.2): text tokens >= 4.5:1. Series hues are kept exact; aqua, pink and yellow
+   are under 3:1, so every series is also named by a direct label or legend text.
+
+   UI colours, one meaning each:
+   --ink, --ink-2    text, primary and secondary; --ink-2 also draws fitted model lines
+   --muted           context marks: noise and IQR bands, baselines, reference lines, superseded results (never text)
+   --rule, --grid    section and table rules; chart gridlines
+   --page, --tile    page surface; stat-tile and table-header fill
+   --accent          links, focus, current navigation item; never data
+   --better, --worse verdicts only, always with a sign and a word
+   Data colours --series-1..6 (fixed order): what each means is set per figure by that figure's legend
+   or labels. Series 6 (green) is not used for data on
+   pages, so it never competes with the verdict green. --series-N-text is a darker shade of the same hue
+   (>= 5:1) for words that name a series in prose.
+
+   Emphasis vocabulary: each device has one job, so a reader learns it once.
+   colour key       a word naming a plotted series: swatch plus the word in that series' text shade. It ties
+                    the prose to the figure beside it; meaning is the figure's.
+   verdict colour   .up (green) / .down (red), semibold: a result that is better or worse for the outcome
+                    the page is about. Always with a number, sign or word that says which.
+   bold             the takeaway of a paragraph, or the lead phrase of a list item.
+   .dim             a null reading in a table ("no signature"), so readings with an effect stand out.
+   italic           a defined term on first use (knee, session noise, brake gain).
+   underline        links only.
+
+   Symbol vocabulary (inline SVG, stroke icons, one job each; lead a tag, cell, note or list item):
+   check  (--better)   helps the outcome the page is about
+   alert  (--worse)    hurts the outcome the page is about
+   minus  (--ink-2)    nothing found
+   hazard (--caution)  a caveat that limits how far a result holds
+   todo   (--ink)      an action for the next test */
+:root{
+  --p-ink:#0b0b0b;--p-ink-2:#52514e;--p-muted:#898781;--p-grid:#e1e0d9;--p-axis:#c3c2b7;--p-surface:#fcfcfb;
+  --p-tile:#f2f1ec;--p-tag:#e6e5df;
+  --p-blue:#2a78d6;--p-orange:#eb6834;--p-aqua:#1baf7a;--p-yellow:#eda100;--p-pink:#e87ba4;--p-green:#008300;
+  --p-blue-dark:#1f63b5;--p-green-dark:#007000;--p-green-tint:#e4f2e4;--p-red:#b91c1c;--p-red-tint:#fbe5e3;--p-amber-text:#946400;
+
+  color-scheme:light;
+  --page:var(--p-surface);--tile:var(--p-tile);--neutral-bg:var(--p-tag);
+  --ink:var(--p-ink);--ink-2:var(--p-ink-2);--muted:var(--p-muted);
+  --rule:var(--p-axis);--grid:var(--p-grid);
+  --accent:var(--p-blue-dark);
+  --better:var(--p-green-dark);--better-bg:var(--p-green-tint);
+  --worse:var(--p-red);--worse-bg:var(--p-red-tint);
+  --caution:var(--p-amber-text);
+  --series-1:var(--p-blue);--series-2:var(--p-orange);--series-3:var(--p-aqua);
+  --series-4:var(--p-yellow);--series-5:var(--p-pink);--series-6:var(--p-green);
+  --series-1-text:#266dc3;--series-2-text:#c04413;--series-3-text:#137c57;--series-4-text:#946400;--series-5-text:#cf2464;
+
+  --font:"Libre Franklin",system-ui,sans-serif;
+  --t-display:clamp(32px,3.6vw,44px);--t-section:clamp(22px,2.4vw,28px);--t-body:17px;--t-small:15px;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;
+  --radius:8px;--bar-h:52px;
+}
+
+/* ---- components (use semantic tokens only) ---- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--bar-h) + var(--s-4))}
+body{margin:0;background:var(--page);color:var(--ink);font:400 var(--t-body)/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(4vw,var(--s-4))}
+h1{font-size:var(--t-display);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:0 0 var(--s-4);max-width:26ch}
+h2{font-size:var(--t-section);font-weight:800;line-height:1.2;margin:0 0 var(--s-3);max-width:40ch}
+p{max-width:70ch;margin:0 0 var(--s-3)}
+.meta{font-size:var(--t-small);color:var(--ink-2)}
+/* Libre Franklin has no tnum feature, so this is a no-op with it; kept for any fallback font that has one. */
+.num,table,.tile b,.bar b{font-variant-numeric:tabular-nums lining-nums}
+
+.topbar{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;gap:var(--s-5);height:var(--bar-h)}
+.topbar .name{flex:none;font-size:var(--t-small);font-weight:600;white-space:nowrap}
+.topbar ul{display:flex;gap:var(--s-5);margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none;height:100%}
+.topbar li{display:flex;flex:none}
+.topbar a{display:flex;align-items:center;font-size:var(--t-small);color:var(--ink-2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;padding-top:2px}
+.topbar a:hover{color:var(--ink)}
+.topbar a[aria-current=true]{color:var(--accent);font-weight:600;border-bottom-color:var(--accent)}
+@media(max-width:820px){.topbar .name{display:none}}
+
+header.wrap{padding-block:var(--s-7) var(--s-6)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s-4);margin-top:var(--s-6)}
+.tile{background:var(--tile);border-radius:var(--radius);padding:var(--s-4) var(--s-4) var(--s-4)}
+.tile b{display:block;font-size:var(--t-section);font-weight:800;line-height:1.15;margin-bottom:var(--s-2)}
+.tile p{font-size:var(--t-small);color:var(--ink-2);margin:0 0 var(--s-3)}
+.tag{display:inline-block;font-size:var(--t-small);font-weight:600;line-height:1.3;padding:2px var(--s-2);border-radius:6px;background:var(--neutral-bg);color:var(--ink)}
+.tag.better{background:var(--better-bg);color:var(--better)}
+.tag.worse{background:var(--worse-bg);color:var(--worse)}
+
+section.wrap{padding-block:var(--s-7)}
+section.wrap>.inner{border-top:1px solid var(--rule);padding-top:var(--s-6)}
+section.wrap+section.wrap{padding-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--s-6);align-items:start}
+.two>div:last-child{padding-top:calc(var(--t-section) * 1.2 + var(--s-3))}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two>div:last-child{padding-top:0}}
+
+figure{margin:var(--s-4) 0 0}
+figcaption{font-size:var(--t-small);color:var(--ink-2);margin-top:var(--s-3);max-width:70ch}
+figcaption b{color:var(--ink);font-weight:600}
+svg.chart{display:block;width:100%;overflow:visible}
+svg.chart text{font:400 var(--t-small) var(--font);fill:var(--ink-2)}
+svg.chart text.axt{fill:var(--ink);font-weight:600}
+svg.chart text.lab{fill:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);font-size:var(--t-small);color:var(--ink-2);margin-top:var(--s-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+svg.sw{width:22px;height:12px;flex:none;overflow:visible}svg.sw.sm{width:14px;height:14px}
+.key{white-space:nowrap;font-weight:600;color:var(--kt)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 1px 1px;vertical-align:middle;background:var(--k)}
+.key i.ring{background:none;box-shadow:inset 0 0 0 2px var(--k)}
+.key i.band{width:16px;border-radius:2px;background:color-mix(in srgb,var(--k) 25%,transparent);box-shadow:inset 0 0 0 1px var(--k)}
+p svg.sw.sm,li svg.sw.sm{width:13px;height:13px;vertical-align:-1px;margin:0 2px}
+strong{font-weight:600;color:var(--ink)}
+.up,.down{font-weight:600}.up{color:var(--better)}.down{color:var(--worse)}
+.tile b.up{color:var(--better)}.tile b.down{color:var(--worse)}
+.dim{color:var(--ink-2)}
+em{font-style:italic}
+.ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-right:.3em}
+/* Each icon carries its own colour, wherever it sits. */
+.ic-check{color:var(--better)}.ic-alert{color:var(--worse)}.ic-minus{color:var(--ink-2)}.ic-hazard{color:var(--caution)}.ic-todo{color:var(--ink)}
+.tag{display:inline-flex;align-items:center}
+.caveat{display:flex;gap:var(--s-2);align-items:flex-start}.caveat .ic{color:var(--caution);margin:.15em 0 0}
+.dim .ic{color:var(--ink-2)}
+ul.todo{list-style:none;padding:0;margin:0 0 var(--s-4);max-width:72ch}
+ul.todo li{display:flex;gap:var(--s-3);align-items:flex-start;margin-bottom:var(--s-3)}
+ul.todo .ic{color:var(--ink);margin:.2em 0 0;width:1.15em;height:1.15em}
+
+.bar{display:flex;justify-content:space-between;gap:var(--s-3);border-bottom:1px solid var(--rule);padding:var(--s-2) 0;max-width:70ch}
+.bar b{font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--t-body)}
+th,td{text-align:left;vertical-align:top;padding:var(--s-2) var(--s-3);border-bottom:1px solid var(--rule)}
+th{background:var(--tile);font-size:var(--t-small);font-weight:600;color:var(--ink-2)}
+ul.points{max-width:70ch;padding-left:var(--s-5);margin:0 0 var(--s-4)}ul.points li{margin-bottom:var(--s-2)}
+footer.wrap{padding-block:0 var(--s-8)}
+@media(max-width:600px){
+  .stack thead{display:none}.stack tr{display:grid;padding-block:var(--s-3);border-bottom:1px solid var(--rule)}
+  .stack td{display:flow-root;border:0;padding:var(--s-1) 0;padding-inline-start:7.5em}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink-2);font-size:var(--t-small)}
+  .stack td:empty{display:none}
+}

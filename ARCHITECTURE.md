@@ -200,7 +200,7 @@ installer puts a launcher at `~/.local/bin/claude` and the versions under `~/.lo
 and Claude Code then updates itself. The script downloads the installer to a file before running it
 and verifies by absolute path, because chezmoi runs it under bash without `~/.zshenv`. chezmoi manages only user-authored files under `~/.claude`, from `private_dot_claude/`:
 `CLAUDE.md` (a template whose Docker line renders only where `docker` is on PATH), an `agents/`
-directory, and the `diagram`, `i-have-adhd` and `python-coder-v2` skills. The directory is mode 700
+directory, and the `diagram`, `i-have-adhd`, `python-coder-v2` and `ui-design` skills. The directory is mode 700
 because transcripts are plaintext. Nothing under it is `exact_`, and `settings.json`,
 `.claude.json`, credentials, history, `projects/`, `plugins/` and `skills/synced` are Claude Code's
 own state and are never committed.

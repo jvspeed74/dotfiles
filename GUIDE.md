@@ -134,7 +134,7 @@ about 7–10 minutes on a GitHub runner; laptop time and disk use are unmeasured
 | .NET SDK, psql (Linux) | apt | `sudo apt remove dotnet-sdk-10.0 postgresql-client` |
 | Tool directories | `~/.oh-my-zsh`, `~/.nvm`, `~/.cargo`, `~/.rustup`, `~/.local/bin/uv` | Delete the directory |
 | Claude Code (native installer) | `~/.local/bin/claude` (launcher), `~/.local/share/claude/` (versions); it updates itself | `rm -f ~/.local/bin/claude && rm -rf ~/.local/share/claude` (the official uninstall) |
-| Claude Code files (mode 700 directory) | `~/.claude/CLAUDE.md`, `~/.claude/agents/`, `~/.claude/skills/{diagram,i-have-adhd,python-coder-v2}` | Delete those files. Your login, settings, history and other skills in `~/.claude` belong to Claude Code and are not touched |
+| Claude Code files (mode 700 directory) | `~/.claude/CLAUDE.md`, `~/.claude/agents/`, `~/.claude/skills/{diagram,i-have-adhd,python-coder-v2,ui-design}` | Delete those files. Your login, settings, history and other skills in `~/.claude` belong to Claude Code and are not touched |
 | Neovim config and plugins | `~/.config/nvim`, `~/.local/share/nvim` | Delete both |
 
 ### After bootstrap
